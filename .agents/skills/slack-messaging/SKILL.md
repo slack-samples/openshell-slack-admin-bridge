@@ -58,6 +58,7 @@ The one thing that does **not** embed in a message: inline images (`![alt](url)`
 - **Keep it short.** Aim for 1-3 short paragraphs (the ~5000-character limit is a ceiling, not a target). If the message is long or structured, consider a Canvas instead.
 - **Use line breaks generously.** Walls of text are hard to read. Separate distinct thoughts with blank lines.
 - **Use bullet points for lists.** Anything with 3+ items should be a list, not a run-on sentence.
+- **End every list with a blank line.** A line written directly after the last list item is joined onto that item. Leave one blank line between a list and whatever follows it.
 - **Bold key information.** Use `**bold**` for names, dates, deadlines, and action items so they stand out when scanning.
 
 ## Thread vs. Channel Etiquette
@@ -77,6 +78,7 @@ The one thing that does **not** embed in a message: inline images (`![alt](url)`
 
 - Use `slack_schedule_message` to post later. `post_at` is a Unix timestamp that must be at least 2 minutes in the future and at most 120 days out; the message body uses the same standard markdown as above.
 - Scheduled messages can't be edited via the API once set — the user manages them from **Drafts & sent** in Slack.
+- Pending scheduled messages don't appear in `slack_read_channel`, `slack_read_thread`, or search until they post, and no MCP tool lists them. Don't treat a missing message as never sent, and if `slack_schedule_message` succeeded, don't schedule it again: tell the user what you scheduled and for when, and ask them to check **Drafts & sent** → **Scheduled** in Slack.
 
 ## Notes
 
